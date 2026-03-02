@@ -1,0 +1,92 @@
+<!-- src/app/listres/detailres/detailres.component.html -->
+<div class="container mt-4" *ngIf="suggestion">
+  <div class="row">
+    <div class="col-md-8 offset-md-2">
+      <div class="card">
+        <div class="card-header bg-primary text-white">
+          <h3>Détails de la suggestion</h3>
+        </div>
+        <div class="card-body">
+          <div *ngIf="loading" class="text-center">
+            <div class="spinner-border text-primary" role="status">
+              <span class="visually-hidden">Chargement...</span>
+            </div>
+          </div>
+
+          <div *ngIf="error" class="alert alert-danger">
+            {{ error }}
+          </div>
+
+          <div *ngIf="!loading && !isEditing">
+            <p><strong>Titre:</strong> {{ suggestion.title }}</p>
+            <p><strong>Description:</strong> {{ suggestion.description }}</p>
+            <p><strong>Catégorie:</strong> {{ suggestion.category || 'Non spécifiée' }}</p>
+            <p><strong>Status:</strong> 
+              <span class="badge" [ngClass]="{
+                'bg-warning': suggestion.status === 'en attente',
+                'bg-success': suggestion.status === 'approuvé',
+                'bg-danger': suggestion.status === 'rejeté'
+              }">{{ suggestion.status }}</span>
+            </p>
+            <p><strong>Likes:</strong> {{ suggestion.nbLikes || 0 }} ❤️</p>
+            
+            <div class="mt-3">
+              <button class="btn btn-primary me-2" (click)="editSuggestion()">
+                <i class="fas fa-edit"></i> Modifier
+              </button>
+              <button class="btn btn-danger me-2" (click)="deleteSuggestion()">
+                <i class="fas fa-trash"></i> Supprimer
+              </button>
+              <button class="btn btn-success" (click)="likeSuggestion()">
+                <i class="fas fa-heart"></i> Like
+              </button>
+            </div>
+          </div>
+
+          <div *ngIf="isEditing">
+            <h4>Modifier la suggestion</h4>
+            <div class="mb-3">
+              <label class="form-label">Titre</label>
+              <input type="text" class="form-control" [(ngModel)]="editingData.title">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Description</label>
+              <textarea class="form-control" rows="3" [(ngModel)]="editingData.description"></textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Catégorie</label>
+              <select class="form-select" [(ngModel)]="editingData.category">
+                <option value="Général">Général</option>
+                <option value="Infrastructure">Infrastructure</option>
+                <option value="Espaces verts">Espaces verts</option>
+                <option value="Logement">Logement</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Status</label>
+              <select class="form-select" [(ngModel)]="editingData.status">
+                <option value="en attente">En attente</option>
+                <option value="approuvé">Approuvé</option>
+                <option value="rejeté">Rejeté</option>
+              </select>
+            </div>
+            <div class="mt-3">
+              <button class="btn btn-success me-2" (click)="saveEdit()">
+                <i class="fas fa-save"></i> Sauvegarder
+              </button>
+              <button class="btn btn-secondary" (click)="cancelEdit()">
+                <i class="fas fa-times"></i> Annuler
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-3">
+            <button class="btn btn-link" (click)="goBack()">
+              <i class="fas fa-arrow-left"></i> Retour à la liste
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

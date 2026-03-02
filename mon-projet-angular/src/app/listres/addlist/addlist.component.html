@@ -1,0 +1,159 @@
+<!-- src/app/listres/addlist/addlist.component.html -->
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow">
+        <!-- En-tête -->
+        <div class="card-header bg-primary text-white">
+          <h3 class="mb-0">
+            <i class="fas fa-plus-circle me-2"></i>
+            Ajouter une nouvelle suggestion
+          </h3>
+        </div>
+
+        <!-- Corps du formulaire -->
+        <div class="card-body">
+          <!-- Message d'erreur -->
+          <div *ngIf="error" class="alert alert-danger">
+            {{ error }}
+          </div>
+
+          <!-- Message de succès -->
+          <div *ngIf="success" class="alert alert-success">
+            {{ success }}
+          </div>
+
+          <!-- Formulaire -->
+          <form (ngSubmit)="onSubmit()" #suggestionForm="ngForm">
+            <!-- Champ Titre -->
+            <div class="mb-3">
+              <label for="title" class="form-label">
+                <strong>Titre <span class="text-danger">*</span></strong>
+              </label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="title"
+                name="title"
+                [(ngModel)]="suggestion.title"
+                #title="ngModel"
+                required
+                minlength="5"
+                pattern="[A-Za-z][a-zA-Z]*"
+                [class.is-invalid]="title.invalid && title.touched">
+              
+              <!-- Messages d'erreur -->
+              <div class="invalid-feedback">
+                <div *ngIf="title.errors?.['required']">Le titre est obligatoire.</div>
+                <div *ngIf="title.errors?.['minlength']">Le titre doit contenir au moins 5 caractères.</div>
+                <div *ngIf="title.errors?.['pattern']">Le titre ne doit contenir que des lettres.</div>
+              </div>
+              
+              <!-- Compteur de caractères - CORRIGÉ sans ?. -->
+              <small class="text-muted">
+                {{ suggestion.title.length }}/5 caractères minimum
+              </small>
+            </div>
+
+            <!-- Champ Description -->
+            <div class="mb-3">
+              <label for="description" class="form-label">
+                <strong>Description <span class="text-danger">*</span></strong>
+              </label>
+              <textarea 
+                class="form-control" 
+                id="description"
+                name="description"
+                rows="4"
+                [(ngModel)]="suggestion.description"
+                #description="ngModel"
+                required
+                minlength="30"
+                [class.is-invalid]="description.invalid && description.touched"></textarea>
+              
+              <!-- Messages d'erreur -->
+              <div class="invalid-feedback">
+                <div *ngIf="description.errors?.['required']">La description est obligatoire.</div>
+                <div *ngIf="description.errors?.['minlength']">La description doit contenir au moins 30 caractères.</div>
+              </div>
+              
+              <!-- Compteur de caractères - CORRIGÉ sans ?. -->
+              <small class="text-muted">
+                {{ suggestion.description.length }}/30 caractères minimum
+              </small>
+            </div>
+
+            <!-- Champ Image (optionnel) -->
+            <div class="mb-3">
+              <label for="image" class="form-label">
+                <strong>Image (URL)</strong>
+              </label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="image"
+                name="image"
+                [(ngModel)]="suggestion.image"
+                #image="ngModel">
+              <small class="text-muted">Optionnel - Laissez vide si pas d'image</small>
+            </div>
+
+            <!-- Champ Catégorie (optionnel) -->
+            <div class="mb-3">
+              <label for="category" class="form-label">
+                <strong>Catégorie</strong>
+              </label>
+              <select 
+                class="form-select" 
+                id="category"
+                name="category"
+                [(ngModel)]="suggestion.category">
+                <option value="Général">Général</option>
+                <option value="Infrastructure">Infrastructure</option>
+                <option value="Espaces verts">Espaces verts</option>
+                <option value="Logement">Logement</option>
+              </select>
+            </div>
+
+            <!-- Champ Status (lecture seule) -->
+            <div class="mb-3">
+              <label for="status" class="form-label">
+                <strong>Status</strong>
+              </label>
+              <input 
+                type="text" 
+                class="form-control bg-light" 
+                id="status"
+                name="status"
+                [(ngModel)]="suggestion.status"
+                readonly>
+              <small class="text-muted">(Lecture seule - 'en attente' par défaut)</small>
+            </div>
+
+            <!-- Champ Likes (caché) -->
+            <input type="hidden" name="nbLikes" [(ngModel)]="suggestion.nbLikes">
+
+            <!-- Boutons d'action -->
+            <div class="d-flex justify-content-between mt-4">
+              <button 
+                type="button" 
+                class="btn btn-secondary" 
+                (click)="onCancel()">
+                <i class="fas fa-times me-2"></i>Annuler
+              </button>
+              
+              <button 
+                type="submit" 
+                class="btn btn-primary" 
+                [disabled]="suggestionForm.invalid || loading">
+                <span *ngIf="loading" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                <i class="fas fa-save me-2"></i>
+                {{ loading ? 'Enregistrement...' : 'Ajouter' }}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
